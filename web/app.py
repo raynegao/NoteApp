@@ -31,9 +31,9 @@ from flask import (
 DB_HOST = os.environ.get("DB_HOST", "db")
 DB_NAME = os.environ.get("DB_NAME", "notesapp")
 DB_USER = os.environ.get("DB_USER", "notesapp")
-DB_PASSWORD = os.environ.get("POSTGRES_PASSWORD", "notesapp_pg_pw_2024")
+DB_PASSWORD = os.environ["POSTGRES_PASSWORD"]
 JWT_SECRET = os.environ["JWT_SECRET"]
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-session-key")
+SECRET_KEY = os.environ["SECRET_KEY"]
 
 app = Flask(__name__)
 app.secret_key = SECRET_KEY

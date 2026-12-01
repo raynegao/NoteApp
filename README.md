@@ -21,6 +21,14 @@ cd notesapp
 python3 create_comment_key.py
 python3 create_export_key.py
 python3 create_jwt_key.py
+```
+
+Set `POSTGRES_PASSWORD` and `SECRET_KEY` in the local `.env`, using a different
+random value for each. `.env.example` lists the runtime credentials. If you have
+an existing database volume, rotate its `notesapp` role password to match before
+restarting Compose.
+
+```
 docker compose up -d --build
 ```
 

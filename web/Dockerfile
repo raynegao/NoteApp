@@ -11,17 +11,13 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . /app
 
-# Create log / config / backup locations.
-# NOTE (flaw #6): these are world-readable/writable and the container stays root.
-RUN mkdir -p /var/log/notesapp /app/backups \
-    && printf 'DB_PASSWORD=notesapp_pg_pw_2024\nJWT_SECRET=s3cr3t\n' > /app/config.env \
-    && printf '%s\n' '-- nightly dump of users table' \
-        'admin:admin123:admin' 'prof.turing:teach123:teacher' > /app/backups/users_backup.sql \
-    && touch /var/log/notesapp/app.log \
-    && chmod -R 0777 /var/log/notesapp /app/backups \
-    && chmod 0666 /app/config.env
+# Keep copied source readable and owned by root, even if a local file is private.
+RUN chmod -R u=rwX,go=rX /app \
+    && useradd --system --no-create-home --user-group notesapp \
+    && install -d -o notesapp -g notesapp -m 0750 /var/log/notesapp \
+    && install -o notesapp -g notesapp -m 0640 /dev/null /var/log/notesapp/app.log
 
-# No USER directive on purpose: the container runs as root (flaw #6 / #13).
+USER notesapp
 
 EXPOSE 5000
 

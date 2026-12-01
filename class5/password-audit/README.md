@@ -61,7 +61,7 @@ From this directory, run `python3 crack/make_dump.py` and `python3 crack/crack.p
 From the repository root, run the benchmark in the running container:
 
 ```sh
-docker compose exec -T web python /host/class5/password-audit/benchmark.py
+docker compose exec -T web python - < class5/password-audit/benchmark.py
 docker compose exec -T web python -m unittest discover -s tests -v
 ```
 
